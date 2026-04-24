@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>HiperQuest Pro APK</title>
+    <!-- CSS para manejar el notch de los celulares -->
+    <style>
+        :root {
+            --sat: env(safe-area-inset-top);
+            --sab: env(safe-area-inset-bottom);
+        }
+        body { 
+            padding-top: var(--sat); 
+            padding-bottom: calc(80px + var(--sab)); 
+        }
+        /* Ocultar elementos web en la APK */
+        .web-only { display: none; }
+    </style>
+    <!-- ... resto de tus scripts (Tailwind, Lucide, Data.js) ... -->
+</head>
+<body>
+    <!-- Tu contenido actual de HiperQuest -->
+
+    <script type="module">
+        // Lógica para detectar e inicializar AdMob Nativo
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        // ... (resto de tus imports de Firebase) ...
+
+        async function initAPKFeatures() {
+            if (window.Capacitor && window.Capacitor.getPlatform() !== 'web') {
+                const { AdMob } = window.Capacitor.Plugins;
+                const { Device } = window.Capacitor.Plugins;
+
+                try {
+                    await AdMob.initialize();
+                    // Mostrar banner nativo
+                    await AdMob.showBanner({
+                        adId: 'ca-app-pub-6165940728507649/XXXXXXXXXX', // TU ID DE BLOQUE AQUÍ
+                        position: 'BOTTOM_CENTER',
+                        margin: 0
+                    });
+                } catch (e) {
+                    console.warn("Plugins nativos no detectados o en navegador.");
+                }
+            }
+        }
+
+        window.onload = () => {
+            initAPKFeatures();
+            // ... resto de tu lógica de renderMap() ...
+        };
+    </script>
+</body>
+</html>
